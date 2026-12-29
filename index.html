@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contagem para Newt</title>
+<meta name="claude:search" content="Contagem regressiva ao vivo até a meia-noite de 1º de janeiro de 2027, em português. A cada hora cheia, a figurinha de um coelho branco com relógio de bolso aparece avisando que o tempo está acabando, e também ao abrir a página. Há instruções para abrir a contagem junto com o navegador. Fundo carmim, detalhes em azul e dourado. Também: countdown, contador de Ano-Novo, réveillon.">
+<style>
+:root{--red:#8a1228;--deep:#5c0a1a;--cream:#fff3e2;--blue:#1c2f6b;--gold:#f0c66a;--ink:#2a0c14}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color-scheme:dark;background:var(--red);color:var(--cream);font:500 17px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,.say,h2{font-family:Arial,Helvetica,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+button{font:700 17px/1 Arial,Helvetica,sans-serif;min-height:46px;padding:0 20px;border-radius:23px;border:2px solid var(--gold);background:none;color:var(--cream);cursor:pointer}
+button.main{background:var(--gold);color:var(--ink)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sticker{display:block;width:100%;aspect-ratio:197/200;object-fit:cover;object-position:top;border:9px solid #fff;border-radius:32px;box-shadow:0 10px 0 #0004;transform:rotate(-4deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:980px;margin:auto;padding:clamp(24px,5vw,52px) max(5vw,18px)}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.08}
+.top{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(26px,5vw,52px);align-items:center;margin:32px 0 36px}
+.bubble{position:relative;background:var(--cream);color:var(--ink);border-radius:26px;padding:24px 26px}
+.bubble::before{content:"";position:absolute;left:-18px;top:calc(50% - 14px);border:14px solid transparent;border-left:0;border-right:20px solid var(--cream)}
+.say{font-size:clamp(24px,3.8vw,34px);line-height:1.2}
+.bubble p:last-child{margin:12px 0 0}
+@media(max-width:560px){.top{grid-template-columns:1fr;gap:28px;justify-items:center}.top .sticker{width:210px}.bubble{width:100%}.bubble::before{left:calc(50% - 14px);top:-19px;border:14px solid transparent;border-top:0;border-bottom:20px solid var(--cream)}}
+</style>
+<main>
+  <h1 id="title">Newt, o tempo está acabando</h1>
+  <div class="top">
+    <img class="sticker" src="coelho.png" alt="Coelho branco de casaco azul apontando para um relógio de bolso">
+    <div class="bubble"><p class="say" id="say" style="margin:0"></p><p id="next"></p></div>
+  </div>
+<style>
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--blue);border-radius:26px;padding:22px 8px;text-align:center}
+.clock b{display:block;font-size:clamp(46px,12vw,112px);line-height:1;font-weight:800;font-variant-numeric:lining-nums tabular-nums}
+.clock div+div{border-left:2px solid #ffffff2e}
+.clock span{font-size:clamp(14px,2.4vw,19px);color:var(--gold)}
+#pips{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:5px;margin:12px 0 28px}
+#pips i{height:24px;border-radius:5px;background:var(--gold)}
+#pips i.gone{background:var(--deep)}
+#pips i.now{background:#fff}
+.left{margin:28px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin:18px 0 0;max-width:62ch}
+</style>
+  <div class="clock" role="timer" aria-label="Tempo até 1º de janeiro de 2027">
+    <div><b id="d">0</b><span>dias</span></div><div><b id="h">00</b><span>horas</span></div><div><b id="m">00</b><span>minutos</span></div><div><b id="s">00</b><span>segundos</span></div>
+  </div>
+  <p class="left" id="left"></p>
+  <div id="pips" aria-hidden="true"></div>
+  <div class="acts"><button class="main" id="show">Ver o aviso desta hora</button><button id="sound" aria-pressed="false">Ligar o sininho</button><button id="auto">Abrir junto com o navegador</button></div>
+  <p class="note">O coelho aparece sempre que você entra e a cada hora cheia, com a página aberta.</p>
+</main>
+<style>
+dialog{border:0;padding:34px 28px 28px;width:min(420px,calc(100vw - 32px));border-radius:32px;background:var(--cream);color:var(--ink);text-align:center;box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#2a0009cc}
+dialog .sticker{width:210px;margin:0 auto 26px}
+dialog[open] .sticker{animation:hop .7s ease-out}
+dialog h2{font-size:29px;line-height:1.2}
+dialog p{margin:12px 0 22px}
+dialog button:focus-visible{outline-color:var(--blue)}
+@keyframes hop{0%{transform:translateY(60px) rotate(9deg)}50%{transform:translateY(-22px) rotate(-10deg)}100%{transform:rotate(-4deg)}}
+</style>
+<dialog id="pop" aria-labelledby="ptext">
+  <img class="sticker" src="coelho.png" alt="">
+  <h2 id="ptext"></h2><p id="psub"></p>
+  <button class="main" id="ok">Já vi, coelho!</button>
+</dialog>
+<style>
+#how{text-align:left;width:min(540px,calc(100vw - 32px))}
+#how ol{margin:6px 0 18px;padding-left:22px}
+#how h3{margin:0;font-size:19px}
+#how label{font-weight:700}
+#link{width:100%;font:500 16px Arial,Helvetica,sans-serif;padding:12px;margin:6px 0 10px;border:2px solid var(--blue);border-radius:12px;background:#fff;color:var(--ink)}
+#how .acts{margin-top:4px}
+#shut{color:var(--ink);border-color:var(--blue)}
+</style>
+<dialog id="how" aria-labelledby="ht">
+  <h2 id="ht">Abrir junto com o navegador</h2>
+  <p>É só configurar uma vez, no computador. Copie o link e siga os passos do seu navegador.</p>
+  <label for="link">Link do contador</label>
+  <input id="link" readonly value="https://claude.ai/artifact/4wnBj7SFrjzm4DimzZUE7w">
+  <button class="main" id="copy" style="margin-bottom:22px">Copiar link</button>
+  <h3>Chrome</h3>
+  <ol><li>Abra Configurações e entre em “Inicialização”.</li><li>Marque “Abrir uma página específica ou um conjunto de páginas”.</li><li>Clique em “Adicionar uma nova página” e cole o link.</li></ol>
+  <h3>Edge</h3>
+  <ol><li>Abra Configurações e entre em “Iniciar, página inicial e novas guias”.</li><li>Em “Quando o Edge é iniciado”, marque “Abrir estas páginas”.</li><li>Adicione uma nova página e cole o link.</li></ol>
+  <h3>Firefox</h3>
+  <ol><li>Abra Configurações e entre em “Início”.</li><li>Na página inicial, escolha “URLs personalizados” e cole o link.</li></ol>
+  <p>Os nomes podem mudar um pouco conforme a versão.</p>
+  <button id="shut">Fechar</button>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i), H=36e5;
+const start=new Date(2026,11,29,15), end=new Date(2027,0,1); // meia-noite no horário do aparelho
+const total=Math.round((end-start)/H), pad=n=>String(n).padStart(2,'0');
+const lines=[
+ 'Newt, olha o relógio! O tempo está acabando.',
+ 'Mais uma hora foi embora, Newt. Corre!',
+ 'Tique-taque, Newt. O ano está fugindo.',
+ 'Newt, o ponteiro não espera ninguém!',
+ 'Ei, Newt! Piscou, passou uma hora.',
+ 'Newt, minhas orelhas já ouvem 2027 chegando.',
+ 'Sem moleza, Newt: 2026 está nas últimas.',
+ 'Newt, dei corda no relógio e ele só anda para a frente!',
+ 'Ainda dá tempo, Newt. Mas é cada vez menos!',
+ 'Newt, estou apontando para o relógio por um motivo.'];
+const last={1:'ÚLTIMA HORA, Newt! Agora é sério!',2:'Só mais duas horas, Newt! Cadê a sua taça?',3:'Três horas, Newt! Já escolheu a roupa?',
+ 6:'Seis horas, Newt! Meu bigode está tremendo.',12:'Meio dia de ano, Newt. Só isso!',24:'Newt, este é o último dia do ano!',48:'Dois dias, Newt. Nem um minuto a mais!'};
+const done='Newt, o tempo acabou. É oficial: você é gay';
+const msg=h=>h<=0?done:last[h]||lines[(total-h+lines.length*9)%lines.length];
+const hrs=h=>h===1?'Falta 1 hora':`Faltam ${h} horas`;
+let cur=null, ac=null, on=false;
+function bell(){
+ if(!on||!ac)return;
+ [0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;
+  o.frequency.value=1175;g.gain.setValueAtTime(.25,a);g.gain.exponentialRampToValueAtTime(.001,a+.9);
+  o.connect(g).connect(ac.destination);o.start(a);o.stop(a+.9)});
+}
+function popup(){
+ const h=cur;
+ $('ptext').textContent=msg(h);
+ $('psub').textContent=h<=0?'O tempo de 2026 acabou.':h===1?'Falta 1 hora ou menos para 1º de janeiro.':`Menos de ${h} horas para 1º de janeiro.`;
+ if(h===total||(end-Date.now())%H>H-6e4)if(h>0)$('psub').textContent=hrs(h)+' para 1º de janeiro.';
+ if($('how').open)$('how').close();
+ if(!$('pop').open)$('pop').showModal();
+}
+function tick(){
+ const ms=Math.max(0,end-Date.now()), s=Math.ceil(ms/1000), h=Math.ceil(s/3600);
+ $('d').textContent=Math.floor(s/86400);
+ $('h').textContent=pad(Math.floor(s/3600)%24);
+ $('m').textContent=pad(Math.floor(s/60)%60);
+ $('s').textContent=pad(s%60);
+ const to=s%3600||3600;
+ $('next').textContent=s?`O coelho volta em ${pad(Math.floor(to/60))}:${pad(to%60)}.`:'Pode guardar o relógio e comemorar.';
+ if(h===cur)return;
+ const first=cur===null; cur=h;
+ $('say').textContent=msg(h);
+ $('title').textContent=h?'Newt, o tempo está acabando':'Feliz Ano-Novo, Newt!';
+ $('left').textContent=h?`Cada barrinha é uma hora até a virada. ${h===1?'Resta 1':'Restam '+h}, contando esta.`:'Todas as horas se foram. Bem-vindo, 2027!';
+ $('pips').innerHTML=Array.from({length:total},(_,i)=>`<i class="${i<total-h?'gone':i===total-h?'now':''}"></i>`).join('');
+ popup();if(!first)bell();
+}
+$('show').onclick=popup;
+$('ok').onclick=()=>$('pop').close();
+$('auto').onclick=()=>$('how').showModal();
+$('shut').onclick=()=>$('how').close();
+$('copy').onclick=async()=>{
+ $('link').select();
+ try{await navigator.clipboard.writeText($('link').value);$('copy').textContent='Link copiado!'}
+ catch{$('copy').textContent='Link selecionado: aperte Ctrl+C'}
+};
+$('sound').onclick=async()=>{
+ on=!on;
+ try{ac=ac||new AudioContext();await ac.resume()}catch{on=false}
+ $('sound').textContent=on?'Desligar o sininho':'Ligar o sininho';
+ $('sound').setAttribute('aria-pressed',on);
+ bell();
+};
+tick();setInterval(tick,250);
+document.addEventListener('visibilitychange',tick);
+}
+</script>
+</body>
+</html>
