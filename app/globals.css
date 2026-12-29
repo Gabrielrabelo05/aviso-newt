@@ -1,0 +1,44 @@
+:root{--red:#8a1228;--deep:#5c0a1a;--cream:#fff3e2;--blue:#1c2f6b;--gold:#f0c66a;--ink:#2a0c14}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color-scheme:dark;background:var(--red);color:var(--cream);font:500 17px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,.say,h2{font-family:Arial,Helvetica,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+button{font:700 17px/1 Arial,Helvetica,sans-serif;min-height:46px;padding:0 20px;border-radius:23px;border:2px solid var(--gold);background:none;color:var(--cream);cursor:pointer}
+button.main{background:var(--gold);color:var(--ink)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sticker{display:block;width:100%;aspect-ratio:197/200;object-fit:cover;object-position:top;border:9px solid #fff;border-radius:32px;box-shadow:0 10px 0 #0004;transform:rotate(-4deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:980px;margin:auto;padding:clamp(24px,5vw,52px) max(5vw,18px)}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.08}
+.top{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(26px,5vw,52px);align-items:center;margin:32px 0 36px}
+.bubble{position:relative;background:var(--cream);color:var(--ink);border-radius:26px;padding:24px 26px}
+.bubble::before{content:"";position:absolute;left:-18px;top:calc(50% - 14px);border:14px solid transparent;border-left:0;border-right:20px solid var(--cream)}
+.say{font-size:clamp(24px,3.8vw,34px);line-height:1.2}
+.bubble p:last-child{margin:12px 0 0}
+@media(max-width:560px){.top{grid-template-columns:1fr;gap:28px;justify-items:center}.top .sticker{width:210px}.bubble{width:100%}.bubble::before{left:calc(50% - 14px);top:-19px;border:14px solid transparent;border-top:0;border-bottom:20px solid var(--cream)}}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--blue);border-radius:26px;padding:22px 8px;text-align:center}
+.clock b{display:block;font-size:clamp(46px,12vw,112px);line-height:1;font-weight:800;font-variant-numeric:lining-nums tabular-nums}
+.clock div+div{border-left:2px solid #ffffff2e}
+.clock span{font-size:clamp(14px,2.4vw,19px);color:var(--gold)}
+#pips{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:5px;margin:12px 0 28px}
+#pips i{height:24px;border-radius:5px;background:var(--gold)}
+#pips i.gone{background:var(--deep)}
+#pips i.now{background:#fff}
+.left{margin:28px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin:18px 0 0;max-width:62ch}
+dialog{border:0;padding:34px 28px 28px;width:min(420px,calc(100vw - 32px));border-radius:32px;background:var(--cream);color:var(--ink);text-align:center;box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#2a0009cc}
+dialog .sticker{width:210px;margin:0 auto 26px}
+dialog[open] .sticker{animation:hop .7s ease-out}
+dialog h2{font-size:29px;line-height:1.2}
+dialog p{margin:12px 0 22px}
+dialog button:focus-visible{outline-color:var(--blue)}
+@keyframes hop{0%{transform:translateY(60px) rotate(9deg)}50%{transform:translateY(-22px) rotate(-10deg)}100%{transform:rotate(-4deg)}}
+#how{text-align:left;width:min(540px,calc(100vw - 32px))}
+#how ol{margin:6px 0 18px;padding-left:22px}
+#how h3{margin:0;font-size:19px}
+#how label{font-weight:700}
+#link{width:100%;font:500 16px Arial,Helvetica,sans-serif;padding:12px;margin:6px 0 10px;border:2px solid var(--blue);border-radius:12px;background:#fff;color:var(--ink)}
+#how .acts{margin-top:4px}
+#shut{color:var(--ink);border-color:var(--blue)}
